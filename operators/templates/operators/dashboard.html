@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Перегрузка операторов в Django</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 40px; background-color: #f4f7f6; color: #333; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        h1 { text-align: center; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 15px; }
+        .task-section { background: #fafafa; border-left: 5px solid #3498db; padding: 15px; margin: 20px 0; border-radius: 4px; }
+        h2 { margin-top: 0; color: #2c3e50; }
+        ul { list-style: none; padding-left: 0; }
+        li { padding: 8px 0; border-bottom: 1px solid #eee; }
+        .code { font-family: monospace; background: #eef1f6; padding: 2px 6px; border-radius: 4px; color: #c7254e; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Демонстрация перегрузки операторов (ООП в Django)</h1>
+
+    <div class="task-section">
+        <h2>Задание 1: Класс «Число» (10 и 5)</h2>
+        <ul>
+            <li>Сложение (<span class="code">+</span>): {{ num_results.add }}</li>
+            <li>Вычитание (<span class="code">-</span>): {{ num_results.sub }}</li>
+            <li>Умножение (<span class="code">*</span>): {{ num_results.mul }}</li>
+            <li>Деление (<span class="code">/</span>): {{ num_results.div }}</li>
+        </ul>
+    </div>
+
+    <div class="task-section">
+        <h2>Задание 2: Класс «Дробь» ({{ fraction_results.f1 }} и {{ fraction_results.f2 }})</h2>
+        <ul>
+            <li>Сложение (<span class="code">+</span>): <b>{{ fraction_results.add }}</b></li>
+            <li>Вычитание (<span class="code">-</span>): <b>{{ fraction_results.sub }}</b></li>
+            <li>Умножение (<span class="code">*</span>): <b>{{ fraction_results.mul }}</b></li>
+            <li>Деление (<span class="code">/</span>): <b>{{ fraction_results.div }}</b></li>
+        </ul>
+    </div>
+
+    <div class="task-section">
+        <h2>Задание 3: Класс «Библиотека»</h2>
+        <p>Текущее состояние объектов:</p>
+        <ul>
+            <li>{{ lib1 }} (после применения модификатора <span class="code">+= 200</span>)</li>
+            <li>{{ lib2 }}</li>
+            <li>Результат <span class="code">lib1 + 500</span> (новый объект): {{ lib_added.books_count }} книг.</li>
+        </ul>
+        <p>Сравнение библиотек:</p>
+        <ul>
+            <li>Меньше (<span class="code">&lt;</span>): <b>{{ lib_compare.l_t }}</b></li>
+            <li>Больше (<span class="code">&gt;</span>): <b>{{ lib_compare.gt }}</b></li>
+            <li>Равно (<span class="code">==</span>): <b>{{ lib_compare.eq }}</b></li>
+        </ul>
+    </div>
+
+    <div class="task-section">
+        <h2>Задание 4: Класс «Date»</h2>
+        <ul>
+            <li>Дата 1: {{ date_results.d1 }}</li>
+            <li>Дата 2: {{ date_results.d2 }}</li>
+            <li>Разница между датами в днях (<span class="code">d1 - d2</span>): <b>{{ date_results.diff_days }} дней</b></li>
+            <li>Увеличение Даты 1 на 10 дней (<span class="code">d1 + 10</span>): <b>{{ date_results.date_plus_10 }}</b></li>
+        </ul>
+    </div>
+</div>
+
+</body>
+</html>
